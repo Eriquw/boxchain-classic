@@ -96,7 +96,10 @@ h1,h2,h3,.display{font-family:"Bangers",system-ui,sans-serif;font-weight:400;let
 .links-panel p{margin:7px 0 0;font-weight:800;color:#e8f4ef}
 .links-panel p span{color:#cfe6df;font-weight:700}
 .link-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.link-chips span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:2px dashed rgba(159,198,186,.55);border-radius:999px;padding:6px 12px;color:#9fc6ba;background:transparent;box-shadow:none;cursor:default}
+.link-chips span,.link-chips a{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.link-chips span{border:2px dashed rgba(159,198,186,.55);color:#9fc6ba;background:transparent;box-shadow:none;cursor:default}
+.link-chips a{border:2px solid var(--gold);color:var(--gold);background:rgba(255,182,39,.10);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.link-chips a:hover{background:var(--gold);color:#3a2400}
 .hero-art{position:relative;max-width:460px;margin:0 auto;width:100%}
 .hero-art .poster{border:4px solid #02141a;border-radius:20px;box-shadow:10px 12px 0 rgba(2,20,26,.8);width:100%;height:auto;animation:bob 5.5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-9px)}}
@@ -288,7 +291,7 @@ details .a ol{margin:0;padding-left:22px;display:grid;gap:6px}
 .progress-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .progress-label b{color:var(--ink)}
 .progress{height:22px;border:3px solid var(--line);border-radius:999px;background:var(--surface-2);overflow:hidden;box-shadow:4px 4px 0 var(--shadow)}
-.progress-fill{height:100%;width:50%;background:repeating-linear-gradient(45deg,var(--green) 0 16px,#25c24c 16px 32px);border-right:3px solid var(--line);transition:width .8s ease}
+.progress-fill{height:100%;width:60%;background:repeating-linear-gradient(45deg,var(--green) 0 16px,#25c24c 16px 32px);border-right:3px solid var(--line);transition:width .8s ease}
 .check-grid{display:grid;gap:14px;align-items:start}
 .check-grid .check-col{padding:20px}
 @media(min-width:900px){.check-grid{grid-template-columns:repeat(3,1fr)}}
@@ -470,9 +473,9 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
 
         <div class="links-panel">
           <div class="label">Official links</div>
-          <p>X, Telegram, and the Pump.fun page drop here at launch. <span>Until then, no account speaks for $BOXCHAIN — anyone claiming otherwise is not us.</span></p>
-          <div class="link-chips" aria-label="Coming soon">
-            <span>X — coming soon</span><span>Telegram — coming soon</span><span>Pump.fun — coming soon</span>
+          <p>The official X is live: @BoxChainClassic. <span>Telegram and the Pump.fun page drop here when they exist — any other account claiming to speak for $BOXCHAIN is not us.</span></p>
+          <div class="link-chips" aria-label="Official links">
+            <a href="https://x.com/BoxChainClassic" target="_blank" rel="noopener">X — @BoxChainClassic</a><span>Telegram — coming soon</span><span>Pump.fun — coming soon</span>
           </div>
         </div>
       </div>
@@ -510,12 +513,12 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       <div class="home-cards">
         <div class="card summary-card reveal">
           <span class="tag green">Built in public</span>
-          <h2>Half the box is built.</h2>
+          <h2>More than half the box is built.</h2>
           <div class="progress-wrap">
-            <div class="progress-label"><span>Pre-launch progress</span><b data-progress-text>5 of 10 done</b></div>
-            <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-progress-bar><div class="progress-fill" data-progress-fill></div></div>
+            <div class="progress-label"><span>Pre-launch progress</span><b data-progress-text>6 of 10 done</b></div>
+            <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" data-progress-bar><div class="progress-fill" data-progress-fill></div></div>
           </div>
-          <p>Done: the name, the art, this website, the whitepaper, and the fee policy. In progress: the official X and Telegram. Not yet: the launch, the contract address, and the first fee receipt.</p>
+          <p>Done: the name, the art, this website, the whitepaper, the fee policy, and the official X. In progress: the official Telegram. Not yet: the launch, the contract address, and the first fee receipt.</p>
           <a class="btn btn-green" href="#checklist">See the full checklist</a>
         </div>
         <div class="card summary-card dark reveal">
@@ -732,7 +735,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </div>
       <div class="road">
         <div class="card phase reveal"><div class="ph">Phase 1</div><div><h3>The Box</h3><p>This website and the official posters. The cardboard is ready.</p></div><span class="status done">Done</span></div>
-        <div class="card phase reveal"><div class="ph">Phase 2</div><div><h3>The Cat</h3><p>Official X and Telegram accounts, linked from this page when they exist.</p></div><span class="status doing">In progress</span></div>
+        <div class="card phase reveal"><div class="ph">Phase 2</div><div><h3>The Cat</h3><p>Official X is live at @BoxChainClassic. Telegram is next — linked from this page when it exists.</p></div><span class="status doing">In progress</span></div>
         <div class="card phase reveal"><div class="ph">Phase 3</div><div><h3>The Chain</h3><p>Pump.fun launch. The contract address is published here — and only here.</p></div><span class="status next">Not yet</span></div>
         <div class="card phase reveal"><div class="ph">Phase 4</div><div><h3>The Receipts</h3><p>Fee claims, buybacks, and locks posted in the Box Explorer with transaction links.</p></div><span class="status next">Not yet</span></div>
         <div class="card phase reveal"><div class="ph">Phase 5</div><div><h3>The Nap</h3><p>Community cardboard palaces, meme contests, and a validator asleep on the chain.</p></div><span class="status next">Not yet</span></div>
@@ -748,8 +751,8 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         <p>Everything that has to exist before this coin does — checked off in public, in order. No item gets ticked before it is real.</p>
       </div>
       <div class="progress-wrap reveal">
-        <div class="progress-label"><span>Pre-launch progress</span><b id="progress-text" data-progress-text>5 of 10 done</b></div>
-        <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="progress-bar" data-progress-bar><div class="progress-fill" id="progress-fill" data-progress-fill></div></div>
+        <div class="progress-label"><span>Pre-launch progress</span><b id="progress-text" data-progress-text>6 of 10 done</b></div>
+        <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="progress-bar" data-progress-bar><div class="progress-fill" id="progress-fill" data-progress-fill></div></div>
       </div>
       <div class="check-grid">
         <div class="card check-col reveal">
@@ -760,12 +763,12 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
             <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Website + Box Explorer<span>This page, live before the coin — not after.</span></div></li>
             <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Whitepaper<span>One honest page, on the Whitepaper page.</span></div></li>
             <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Fee policy<span>The rules, written before any fee exists.</span></div></li>
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Official X<span><a href="https://x.com/BoxChainClassic" target="_blank" rel="noopener">@BoxChainClassic</a> — logo, banner, and website link set.</span></div></li>
           </ul>
         </div>
         <div class="card check-col reveal">
           <h3>In progress</h3>
           <ul class="check-list">
-            <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official X<span>Being set up. Linked here the moment it exists.</span></div></li>
             <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official Telegram<span>Being set up. No group is official until it is linked here.</span></div></li>
           </ul>
         </div>
@@ -778,7 +781,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           </ul>
         </div>
       </div>
-      <p class="fineprint reveal">Half the box is built. The other half only counts when you can click it.</p>
+      <p class="fineprint reveal">Six of ten pieces are built. The rest only count when you can click them.</p>
     </div>
   </section>
 
@@ -833,7 +836,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           <ol class="verify-rules">
             <li><span class="n" aria-hidden="true">1</span><p>The contract address appears here first.<span>At launch, on this page — before anywhere else. An address from a DM or a reply is fake until it matches this page.</span></p></li>
             <li><span class="n" aria-hidden="true">2</span><p>Admins never DM first.<span>No “support”, no “early access”, no private sale. There is no presale and there never will be.</span></p></li>
-            <li><span class="n" aria-hidden="true">3</span><p>Not linked here = not official.<span>X, Telegram, and Pump.fun links will be posted on this page when they exist. Until then, no account speaks for $BOXCHAIN.</span></p></li>
+            <li><span class="n" aria-hidden="true">3</span><p>Not linked here = not official.<span>The official X, @BoxChainClassic, is linked on this page. Telegram and Pump.fun links will be posted here when they exist — any account not linked here is not us.</span></p></li>
             <li><span class="n" aria-hidden="true">4</span><p>Check the receipts, not the promises.<span>Fee claims, buybacks, and locks will carry transaction links in the Box Explorer. No link, no claim.</span></p></li>
           </ol>
         </div>
@@ -872,6 +875,11 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           <time datetime="2026-12-21">21 Dec 2026</time>
           <h3>Numbers, roadmap, and a cleanup</h3>
           <p>Planned tokenomics and the five-phase roadmap are published. Poster download buttons are removed at the owner’s request — the art stays on the wall.</p>
+        </article>
+        <article class="card t-item reveal">
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <h3>The cat gets an X account</h3>
+          <p>Official X <a href="https://x.com/BoxChainClassic" target="_blank" rel="noopener">@BoxChainClassic</a> is created, with the logo, banner, and website link set. Launch checklist: 6 of 10.</p>
         </article>
       </div>
     </div>
@@ -912,7 +920,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
             <span class="big">Your cat here</span>
             <p>This frame is reserved for a community cardboard palace.</p>
           </div>
-          <figcaption>Awaiting community<span>Submissions open with X &amp; Telegram.</span></figcaption>
+          <figcaption>Awaiting community<span>Submissions open soon — watch the official X.</span></figcaption>
         </div>
         <div class="g-item reveal">
           <div class="g-empty">
@@ -930,9 +938,9 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
 
       <div class="challenge reveal">
         <h3>The Cardboard Palace Challenge</h3>
-        <p>Every cat already knows the best seat in the house is a box that was about to be thrown away. When the official X and Telegram open, post your cat in its cardboard palace — the prouder and more too-small, the better. The best palaces get featured on this wall.</p>
+        <p>Every cat already knows the best seat in the house is a box that was about to be thrown away. When submissions open, post your cat in its cardboard palace on the official X — the prouder and more too-small, the better. The best palaces get featured on this wall.</p>
         <div class="steps-mini" aria-label="How the challenge will work">
-          <span>1 · Find a box</span><span>2 · Cat moves in</span><span>3 · Post it when X &amp; Telegram open</span>
+          <span>1 · Find a box</span><span>2 · Cat moves in</span><span>3 · Post it when submissions open</span>
         </div>
       </div>
 
@@ -941,7 +949,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         <div class="card rule reveal">Permission to feature it.<span>By submitting, you agree the photo can appear on this wall and official posts.</span></div>
         <div class="card rule reveal">Cat-approved cardboard only.<span>Palaces, forts, single sad boxes — all architecture is welcome.</span></div>
       </div>
-      <p class="fineprint reveal">Submissions open when the official X and Telegram launch. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
+      <p class="fineprint reveal">Submissions are not open yet — the start will be announced on the official X and here. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
     </div>
   </section>
 <!-- ANTI-COPYCAT -->
@@ -991,7 +999,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         </details>
         <details class="reveal">
           <summary>When is the launch?</summary>
-          <div class="a"><p>No date is promised. Launch will be announced here first, and on the official X and Telegram once they exist. A launch date or presale link from anyone else is not from us.</p></div>
+          <div class="a"><p>No date is promised. Launch will be announced here first, and on the official X (@BoxChainClassic); Telegram joins once it exists. A launch date or presale link from anyone else is not from us.</p></div>
         </details>
         <details class="reveal">
           <summary>What is Proof of Purr?</summary>
@@ -1034,7 +1042,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
     </div>
     <p class="disclaimer">$BOXCHAIN is a meme token planned purely for entertainment. It has no utility, and nothing here is a promise of profit, listing, or future value. Meme tokens are extremely volatile and can go to zero. This page is not financial advice — do your own research, verify the contract address here before buying anything, and never spend money you cannot afford to lose.</p>
     <div class="f-links" aria-label="Official links">
-      <span>X — coming soon</span>
+      <a href="https://x.com/BoxChainClassic" target="_blank" rel="noopener">X — @BoxChainClassic</a>
       <span>Telegram — coming soon</span>
       <span>Pump.fun — coming soon</span>
       <a href="https://github.com/Eriquw/boxchain-classic" target="_blank" rel="noopener">GitHub — public source</a>
