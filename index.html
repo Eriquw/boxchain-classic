@@ -345,21 +345,59 @@ details .a ol{margin:0;padding-left:22px;display:grid;gap:6px}
 .f-links a:hover{border-color:var(--gold);color:var(--gold)}
 
 /* footer + mobile bar */
-footer{margin-top:70px;background:var(--teal-deep);color:#cfe6df;border-top:4px solid #02141a;padding:40px 0 46px}
+footer{margin-top:52px;background:var(--teal-deep);color:#cfe6df;border-top:4px solid #02141a;padding:40px 0 46px}
 footer .f-brand{display:flex;align-items:center;gap:12px;color:var(--cream)}
 footer .f-brand img{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold);object-fit:cover}
 footer .f-brand .name{font-family:"Bangers",sans-serif;font-size:1.5rem;letter-spacing:.05em;line-height:1}
 footer .f-brand .name small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.18em;color:var(--gold)}
 footer .disclaimer{max-width:52rem;font-weight:700;font-size:.94rem;margin:20px 0 0}
 footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;color:#9fc6ba;margin-top:22px;text-transform:uppercase}
-.mobile-bar{display:none}
+
+/* paged layout */
+.js .page{display:none}
+.js .page.active{display:block;animation:pageIn .35s ease}
+@keyframes pageIn{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page:focus{outline:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-links a[aria-selected="true"]{background:var(--gold);color:#3a2400;box-shadow:3px 3px 0 #02141a}
+.nav-links a[aria-selected="true"]:hover{color:#3a2400}
+.home-cards{display:grid;gap:18px}
+@media(min-width:900px){.home-cards{grid-template-columns:1fr 1fr}}
+.summary-card h2{font-size:clamp(1.9rem,5vw,2.5rem);margin-top:12px}
+.summary-card p{color:var(--muted);font-weight:700;margin:10px 0 0}
+.summary-card .btn{margin-top:20px}
+.summary-card.dark{background:linear-gradient(150deg,#0a4a5c,var(--teal-deep));color:var(--cream);border-color:#02141a}
+.summary-card.dark p{color:#e8f4ef}
+.summary-card.dark .big-line{font-family:"Bangers",sans-serif;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.12;letter-spacing:.03em;color:var(--cream);margin-top:14px;text-shadow:3px 3px 0 #02141a}
+.summary-card.dark .big-line .gold{color:var(--gold)}
+.summary-card .progress-wrap{margin:20px 0 4px}
+.pager{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:52px 0 8px;padding-top:24px;border-top:3px dashed var(--muted)}
+.pager-count{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pager-links{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.bottom-nav{display:none}
 @media(max-width:760px){
-  body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:12px;background:var(--teal-deep);color:var(--cream);border-top:3px solid #02141a;padding:10px 14px;padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .mobile-bar .st{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35}
-  .mobile-bar .st b{display:block;color:var(--gold);font-size:.74rem}
-  .mobile-bar a{margin-left:auto;flex:none;background:var(--gold);color:#3a2400;border:3px solid #02141a;border-radius:12px;box-shadow:3px 3px 0 #02141a;font-weight:900;text-decoration:none;padding:10px 14px;min-height:46px;display:inline-flex;align-items:center}
+  /* page switching lives in the bottom nav on phones; no sideways tab row */
+  .nav-links{display:none}
+  .nav .pill{display:inline-flex;font-size:.6rem;padding:6px 10px;letter-spacing:.1em;margin-left:auto}
+  .brand .name small{display:none}
+  body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--teal-deep);border-top:3px solid #02141a;padding:8px 6px;padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 2px;border-radius:12px;color:#cfe6df;text-decoration:none;font-weight:900;font-size:.72rem;line-height:1.1;text-align:center}
+  .bottom-nav a .bn-num{font-family:"IBM Plex Mono",monospace;font-size:.58rem;font-weight:600;letter-spacing:.14em;color:#9fc6ba}
+  .bottom-nav a[aria-current="page"]{background:var(--gold);color:#3a2400;box-shadow:3px 3px 0 #02141a}
+  .bottom-nav a[aria-current="page"] .bn-num{color:#7a5200}
+  .pager-links{margin-left:0;width:100%}
+  .pager-links .btn{flex:1;justify-content:center}
 }
+@media(max-width:760px){
+  section{padding:40px 0 4px}
+  .hero-in{padding-top:28px;padding-bottom:38px;gap:28px}
+  .hero-art{max-width:360px}
+  .card{padding:20px}
+  .pager{margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){.js .page.active{animation:none}}
+
 .js .reveal{transform:translateY(12px);transition:transform .55s ease}
 .js .reveal.in{transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -375,27 +413,26 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="BoxChain Classic home">
+    <a class="brand" href="#home" aria-label="BoxChain Classic — home page">
       <img src="assets/img-e71f9392.jpg" alt="" width="40" height="40" />
       <span class="name">BoxChain Classic<small>$BOXCHAIN · PROOF OF PURR</small></span>
     </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#story">Story</a>
-      <a href="#numbers">Numbers</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#checklist">Checklist</a>
-      <a href="#explorer">Box Explorer</a>
-      <a href="#whitepaper">Whitepaper</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#verify">Verify</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav-links" role="tablist" aria-label="Pages">
+      <a role="tab" id="tab-home" href="#home" aria-controls="page-home" aria-selected="true" tabindex="0" data-page-link="home">Home</a>
+      <a role="tab" id="tab-story" href="#story" aria-controls="page-story" aria-selected="false" tabindex="-1" data-page-link="story">Story</a>
+      <a role="tab" id="tab-explorer" href="#explorer" aria-controls="page-explorer" aria-selected="false" tabindex="-1" data-page-link="explorer">Explorer</a>
+      <a role="tab" id="tab-token" href="#token" aria-controls="page-token" aria-selected="false" tabindex="-1" data-page-link="token">Token</a>
+      <a role="tab" id="tab-whitepaper" href="#whitepaper" aria-controls="page-whitepaper" aria-selected="false" tabindex="-1" data-page-link="whitepaper">Whitepaper</a>
+      <a role="tab" id="tab-faq" href="#faq" aria-controls="page-faq" aria-selected="false" tabindex="-1" data-page-link="faq">Gallery &amp; FAQ</a>
     </nav>
     <span class="pill"><span class="dot" aria-hidden="true"></span>Not live yet</span>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
+<p class="visually-hidden" role="status" aria-live="polite" id="page-announcer"></p>
+<div class="page active" id="page-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1" data-page="home">
+<!-- HERO -->
   <div class="hero">
     <span class="paw p1" aria-hidden="true"><svg width="64" height="57" viewBox="0 0 54 48"><g fill="currentColor"><ellipse cx="27" cy="34" rx="13" ry="10"/><ellipse cx="8" cy="20" rx="6" ry="8" transform="rotate(-18 8 20)"/><ellipse cx="19" cy="12" rx="6" ry="9" transform="rotate(-6 19 12)"/><ellipse cx="34" cy="12" rx="6" ry="9" transform="rotate(6 34 12)"/><ellipse cx="46" cy="20" rx="6" ry="8" transform="rotate(18 46 20)"/></g></svg></span>
     <span class="paw p2" aria-hidden="true"><svg width="46" height="41" viewBox="0 0 54 48"><g fill="currentColor"><ellipse cx="27" cy="34" rx="13" ry="10"/><ellipse cx="8" cy="20" rx="6" ry="8" transform="rotate(-18 8 20)"/><ellipse cx="19" cy="12" rx="6" ry="9" transform="rotate(-6 19 12)"/><ellipse cx="34" cy="12" rx="6" ry="9" transform="rotate(6 34 12)"/><ellipse cx="46" cy="20" rx="6" ry="8" transform="rotate(18 46 20)"/></g></svg></span>
@@ -453,7 +490,39 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
     </div>
   </section>
 
-  <!-- STORY -->
+  <!-- HOME SUMMARY -->
+  <section aria-label="Where things stand">
+    <div class="wrap">
+      <div class="home-cards">
+        <div class="card summary-card reveal">
+          <span class="tag green">Built in public</span>
+          <h2>Half the box is built.</h2>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Pre-launch progress</span><b data-progress-text>5 of 10 done</b></div>
+            <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-progress-bar><div class="progress-fill" data-progress-fill></div></div>
+          </div>
+          <p>Done: the name, the art, this website, the whitepaper, and the fee policy. In progress: the official X and Telegram. Not yet: the launch, the contract address, and the first fee receipt.</p>
+          <a class="btn btn-green" href="#checklist">See the full checklist</a>
+        </div>
+        <div class="card summary-card dark reveal">
+          <span class="tag gold">The manifesto</span>
+          <p class="big-line">Expensive beds come and go. <span class="gold">The box stays.</span></p>
+          <p>Buy a cat the most expensive bed in the store and it will sleep in the box it came in. Every time. The box is not the packaging — the box is the product.</p>
+          <a class="btn btn-gold" href="#manifesto">Why a box? Why classic?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 1 of 6 &middot; Home</span>
+      <span class="pager-links"><a class="btn btn-gold" href="#story" data-focus-page>Next: Story &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+<div class="page" id="page-story" role="tabpanel" aria-labelledby="tab-story" tabindex="-1" data-page="story">
+<!-- STORY -->
   <section id="story">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -481,9 +550,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       <img class="banner-img reveal" src="assets/img-ee255b9d.jpg" alt="Close-up of the BoxChain cat sitting in its cardboard box, one paw resting on a glowing green button" width="1500" height="500" loading="lazy" />
     </div>
   </section>
-
-
-  <!-- MANIFESTO -->
+<!-- MANIFESTO -->
   <section id="manifesto" aria-label="Why a box, why classic">
     <div class="wrap">
       <div class="manifesto reveal">
@@ -503,90 +570,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </div>
     </div>
   </section>
-
-  <!-- NUMBERS -->
-  <section id="numbers">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="tag gold">Tokenomics, minus the fog</span>
-        <h2>The box, by the numbers <span style="color:var(--gold-deep)">(planned)</span></h2>
-        <p>Nothing here exists yet. These are the launch settings we’re committing to in advance — so you can check them against reality on day one.</p>
-      </div>
-      <div class="tok-grid">
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Total supply</div><div class="v">1,000,000,000</div><p>One billion. The Pump.fun standard — no custom mint games.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Presale</div><div class="v">None</div><p>No presale, no private round, no “early access.” Everyone starts at the same line.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Team allocation</div><div class="v">None</div><p>No team bag set aside. If the dev holds any, it was bought in the open like everyone else.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Launch mode</div><div class="v">Standard</div><p>Pump.fun Standard launch, Mayhem OFF. Boring on purpose.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Creator rewards</div><div class="v">100% to creator</div><p>Every claim announced with the amount, then spent in the open — see the fee policy below.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Dev buy</div><div class="v">Small + announced</div><p>A small dev buy at launch, declared publicly — amount and wallet, no surprises.</p></div>
-      </div>
-      <p class="fineprint reveal">No price targets. No market-cap promises. Anyone quoting you either is making it up.</p>
-    </div>
-  </section>
-
-  <!-- ROADMAP -->
-  <section id="roadmap">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="tag teal">Roadmap — the whole thing</span>
-        <h2>Five phases. One nap.</h2>
-        <p>Most roadmaps are fiction with dates. This one is a to-do list with honest statuses.</p>
-      </div>
-      <div class="road">
-        <div class="card phase reveal"><div class="ph">Phase 1</div><div><h3>The Box</h3><p>This website and the official posters. The cardboard is ready.</p></div><span class="status done">Done</span></div>
-        <div class="card phase reveal"><div class="ph">Phase 2</div><div><h3>The Cat</h3><p>Official X and Telegram accounts, linked from this page when they exist.</p></div><span class="status doing">In progress</span></div>
-        <div class="card phase reveal"><div class="ph">Phase 3</div><div><h3>The Chain</h3><p>Pump.fun launch. The contract address is published here — and only here.</p></div><span class="status next">Not yet</span></div>
-        <div class="card phase reveal"><div class="ph">Phase 4</div><div><h3>The Receipts</h3><p>Fee claims, buybacks, and locks posted in the Box Explorer with transaction links.</p></div><span class="status next">Not yet</span></div>
-        <div class="card phase reveal"><div class="ph">Phase 5</div><div><h3>The Nap</h3><p>Community cardboard palaces, meme contests, and a validator asleep on the chain.</p></div><span class="status next">Not yet</span></div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- LAUNCH CHECKLIST -->
-  <section id="checklist">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="tag green">Built in public</span>
-        <h2>The launch checklist</h2>
-        <p>Everything that has to exist before this coin does — checked off in public, in order. No item gets ticked before it is real.</p>
-      </div>
-      <div class="progress-wrap reveal">
-        <div class="progress-label"><span>Pre-launch progress</span><b id="progress-text">5 of 10 done</b></div>
-        <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-      </div>
-      <div class="check-grid">
-        <div class="card check-col reveal">
-          <h3>Done</h3>
-          <ul class="check-list">
-            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Name &amp; ticker<span>BoxChain Classic — $BOXCHAIN. Locked in.</span></div></li>
-            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Logo, banner &amp; posters<span>The official art on this page is final.</span></div></li>
-            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Website + Box Explorer<span>This page, live before the coin — not after.</span></div></li>
-            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Whitepaper<span>One honest page, published above.</span></div></li>
-            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Fee policy<span>The rules, written before any fee exists.</span></div></li>
-          </ul>
-        </div>
-        <div class="card check-col reveal">
-          <h3>In progress</h3>
-          <ul class="check-list">
-            <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official X<span>Being set up. Linked here the moment it exists.</span></div></li>
-            <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official Telegram<span>Being set up. No group is official until it is linked here.</span></div></li>
-          </ul>
-        </div>
-        <div class="card check-col reveal">
-          <h3>Not yet</h3>
-          <ul class="check-list">
-            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>Pump.fun launch<span>Standard mode, Mayhem OFF — when the checklist above is green.</span></div></li>
-            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>Contract address<span>Published on this page at launch. Nowhere else, ever, first.</span></div></li>
-            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>First fee receipt<span>Posted in the Box Explorer with its transaction link.</span></div></li>
-          </ul>
-        </div>
-      </div>
-      <p class="fineprint reveal">Half the box is built. The other half only counts when you can click it.</p>
-    </div>
-  </section>
-
-  <!-- PROOF OF PURR -->
+<!-- PROOF OF PURR -->
   <section id="purr">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -609,7 +593,15 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
     </div>
   </section>
 
-  <!-- BOX EXPLORER -->
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 2 of 6 &middot; Story</span>
+      <span class="pager-links"><a class="btn" href="#home" data-focus-page>&larr; Home</a><a class="btn btn-gold" href="#explorer" data-focus-page>Next: Explorer &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+<div class="page" id="page-explorer" role="tabpanel" aria-labelledby="tab-explorer" tabindex="-1" data-page="explorer">
+<!-- BOX EXPLORER -->
   <section id="explorer">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -648,8 +640,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </div>
     </div>
   </section>
-
-  <!-- FEE POLICY -->
+<!-- FEE POLICY -->
   <section id="fees">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -667,9 +658,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </ol>
     </div>
   </section>
-
-
-  <!-- THE CAT'S PLEDGE -->
+<!-- THE CAT'S PLEDGE -->
   <section id="pledge">
     <div class="wrap">
       <div class="card pledge reveal">
@@ -692,7 +681,102 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
     </div>
   </section>
 
-  <!-- WHITEPAPER -->
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 3 of 6 &middot; Explorer</span>
+      <span class="pager-links"><a class="btn" href="#story" data-focus-page>&larr; Story</a><a class="btn btn-gold" href="#token" data-focus-page>Next: Token &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+<div class="page" id="page-token" role="tabpanel" aria-labelledby="tab-token" tabindex="-1" data-page="token">
+<!-- NUMBERS -->
+  <section id="numbers">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag gold">Tokenomics, minus the fog</span>
+        <h2>The box, by the numbers <span style="color:var(--gold-deep)">(planned)</span></h2>
+        <p>Nothing here exists yet. These are the launch settings we’re committing to in advance — so you can check them against reality on day one.</p>
+      </div>
+      <div class="tok-grid">
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Total supply</div><div class="v">1,000,000,000</div><p>One billion. The Pump.fun standard — no custom mint games.</p></div>
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Presale</div><div class="v">None</div><p>No presale, no private round, no “early access.” Everyone starts at the same line.</p></div>
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Team allocation</div><div class="v">None</div><p>No team bag set aside. If the dev holds any, it was bought in the open like everyone else.</p></div>
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Launch mode</div><div class="v">Standard</div><p>Pump.fun Standard launch, Mayhem OFF. Boring on purpose.</p></div>
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Creator rewards</div><div class="v">100% to creator</div><p>Every claim announced with the amount, then spent in the open — see the fee policy below.</p></div>
+        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Dev buy</div><div class="v">Small + announced</div><p>A small dev buy at launch, declared publicly — amount and wallet, no surprises.</p></div>
+      </div>
+      <p class="fineprint reveal">No price targets. No market-cap promises. Anyone quoting you either is making it up.</p>
+    </div>
+  </section>
+<!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag teal">Roadmap — the whole thing</span>
+        <h2>Five phases. One nap.</h2>
+        <p>Most roadmaps are fiction with dates. This one is a to-do list with honest statuses.</p>
+      </div>
+      <div class="road">
+        <div class="card phase reveal"><div class="ph">Phase 1</div><div><h3>The Box</h3><p>This website and the official posters. The cardboard is ready.</p></div><span class="status done">Done</span></div>
+        <div class="card phase reveal"><div class="ph">Phase 2</div><div><h3>The Cat</h3><p>Official X and Telegram accounts, linked from this page when they exist.</p></div><span class="status doing">In progress</span></div>
+        <div class="card phase reveal"><div class="ph">Phase 3</div><div><h3>The Chain</h3><p>Pump.fun launch. The contract address is published here — and only here.</p></div><span class="status next">Not yet</span></div>
+        <div class="card phase reveal"><div class="ph">Phase 4</div><div><h3>The Receipts</h3><p>Fee claims, buybacks, and locks posted in the Box Explorer with transaction links.</p></div><span class="status next">Not yet</span></div>
+        <div class="card phase reveal"><div class="ph">Phase 5</div><div><h3>The Nap</h3><p>Community cardboard palaces, meme contests, and a validator asleep on the chain.</p></div><span class="status next">Not yet</span></div>
+      </div>
+    </div>
+  </section>
+<!-- LAUNCH CHECKLIST -->
+  <section id="checklist">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag green">Built in public</span>
+        <h2>The launch checklist</h2>
+        <p>Everything that has to exist before this coin does — checked off in public, in order. No item gets ticked before it is real.</p>
+      </div>
+      <div class="progress-wrap reveal">
+        <div class="progress-label"><span>Pre-launch progress</span><b id="progress-text" data-progress-text>5 of 10 done</b></div>
+        <div class="progress" role="progressbar" aria-label="Pre-launch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="progress-bar" data-progress-bar><div class="progress-fill" id="progress-fill" data-progress-fill></div></div>
+      </div>
+      <div class="check-grid">
+        <div class="card check-col reveal">
+          <h3>Done</h3>
+          <ul class="check-list">
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Name &amp; ticker<span>BoxChain Classic — $BOXCHAIN. Locked in.</span></div></li>
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Logo, banner &amp; posters<span>The official art on this page is final.</span></div></li>
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Website + Box Explorer<span>This page, live before the coin — not after.</span></div></li>
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Whitepaper<span>One honest page, on the Whitepaper page.</span></div></li>
+            <li data-state="done"><span class="mark done" aria-hidden="true">✓</span><div>Fee policy<span>The rules, written before any fee exists.</span></div></li>
+          </ul>
+        </div>
+        <div class="card check-col reveal">
+          <h3>In progress</h3>
+          <ul class="check-list">
+            <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official X<span>Being set up. Linked here the moment it exists.</span></div></li>
+            <li data-state="doing"><span class="mark doing" aria-hidden="true"><i></i></span><div>Official Telegram<span>Being set up. No group is official until it is linked here.</span></div></li>
+          </ul>
+        </div>
+        <div class="card check-col reveal">
+          <h3>Not yet</h3>
+          <ul class="check-list">
+            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>Pump.fun launch<span>Standard mode, Mayhem OFF — when the checklist on this page is green.</span></div></li>
+            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>Contract address<span>Published on this page at launch. Nowhere else, ever, first.</span></div></li>
+            <li data-state="todo"><span class="mark todo" aria-hidden="true">·</span><div>First fee receipt<span>Posted in the Box Explorer with its transaction link.</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fineprint reveal">Half the box is built. The other half only counts when you can click it.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 4 of 6 &middot; Token</span>
+      <span class="pager-links"><a class="btn" href="#explorer" data-focus-page>&larr; Explorer</a><a class="btn btn-gold" href="#whitepaper" data-focus-page>Next: Whitepaper &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+<div class="page" id="page-whitepaper" role="tabpanel" aria-labelledby="tab-whitepaper" tabindex="-1" data-page="whitepaper">
+<!-- WHITEPAPER -->
   <section id="whitepaper">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -722,8 +806,72 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </article>
     </div>
   </section>
+<!-- VERIFY US -->
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag teal">Don’t trust — verify</span>
+        <h2>How to verify us</h2>
+        <p>This page is the single source of truth for $BOXCHAIN. Everything official either lives here or is linked from here.</p>
+      </div>
+      <div class="verify-grid">
+        <div class="card reveal">
+          <ol class="verify-rules">
+            <li><span class="n" aria-hidden="true">1</span><p>The contract address appears here first.<span>At launch, on this page — before anywhere else. An address from a DM or a reply is fake until it matches this page.</span></p></li>
+            <li><span class="n" aria-hidden="true">2</span><p>Admins never DM first.<span>No “support”, no “early access”, no private sale. There is no presale and there never will be.</span></p></li>
+            <li><span class="n" aria-hidden="true">3</span><p>Not linked here = not official.<span>X, Telegram, and Pump.fun links will be posted on this page when they exist. Until then, no account speaks for $BOXCHAIN.</span></p></li>
+            <li><span class="n" aria-hidden="true">4</span><p>Check the receipts, not the promises.<span>Fee claims, buybacks, and locks will carry transaction links in the Box Explorer. No link, no claim.</span></p></li>
+          </ol>
+        </div>
+        <div class="card repo-card reveal">
+          <h3>The source is public</h3>
+          <p>This website’s code and its full edit history live in a public GitHub repository. Anyone can inspect exactly what this page said, and when it changed — including this sentence.</p>
+          <p class="mono">github.com/Eriquw/boxchain-classic</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="https://github.com/Eriquw/boxchain-classic" target="_blank" rel="noopener">Inspect the repository</a>
+          </div>
+          <p class="fineprint" style="color:#9fc6ba">If this page ever changes its story, the history shows it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- UPDATES -->
+  <section id="updates">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag gold">Changelog</span>
+        <h2>Updates from the box</h2>
+        <p>What actually happened, dated. New entries land here as the checklist fills up.</p>
+      </div>
+      <div class="timeline">
+        <article class="card t-item reveal">
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <h3>The cat gets a name</h3>
+          <p>BoxChain Classic and the $BOXCHAIN ticker are chosen. Logo, banner, and both official posters are finalized.</p>
+        </article>
+        <article class="card t-item reveal">
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <h3>The box goes public</h3>
+          <p>Website and Box Explorer go live on GitHub Pages — before the coin exists, with the anti-copycat rules on the front page.</p>
+        </article>
+        <article class="card t-item reveal">
+          <time datetime="2026-12-21">21 Dec 2026</time>
+          <h3>Numbers, roadmap, and a cleanup</h3>
+          <p>Planned tokenomics and the five-phase roadmap are published. Poster download buttons are removed at the owner’s request — the art stays on the wall.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <!-- GALLERY -->
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 5 of 6 &middot; Whitepaper</span>
+      <span class="pager-links"><a class="btn" href="#token" data-focus-page>&larr; Token</a><a class="btn btn-gold" href="#faq" data-focus-page>Next: Gallery &amp; FAQ &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+<div class="page" id="page-faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="-1" data-page="faq">
+<!-- GALLERY -->
   <section id="gallery">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -779,11 +927,10 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         <div class="card rule reveal">Permission to feature it.<span>By submitting, you agree the photo can appear on this wall and official posts.</span></div>
         <div class="card rule reveal">Cat-approved cardboard only.<span>Palaces, forts, single sad boxes — all architecture is welcome.</span></div>
       </div>
-      <p class="fineprint reveal">Submissions open when the official X and Telegram launch — both are still “coming soon” above. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
+      <p class="fineprint reveal">Submissions open when the official X and Telegram launch — both are still “coming soon” on the Home page. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
     </div>
   </section>
-
-  <!-- ANTI-COPYCAT -->
+<!-- ANTI-COPYCAT -->
   <section id="safety">
     <div class="wrap">
       <div class="card warning reveal">
@@ -801,67 +948,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </div>
     </div>
   </section>
-
-
-  <!-- VERIFY US -->
-  <section id="verify">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="tag teal">Don’t trust — verify</span>
-        <h2>How to verify us</h2>
-        <p>This page is the single source of truth for $BOXCHAIN. Everything official either lives here or is linked from here.</p>
-      </div>
-      <div class="verify-grid">
-        <div class="card reveal">
-          <ol class="verify-rules">
-            <li><span class="n" aria-hidden="true">1</span><p>The contract address appears here first.<span>At launch, on this page — before anywhere else. An address from a DM or a reply is fake until it matches this page.</span></p></li>
-            <li><span class="n" aria-hidden="true">2</span><p>Admins never DM first.<span>No “support”, no “early access”, no private sale. There is no presale and there never will be.</span></p></li>
-            <li><span class="n" aria-hidden="true">3</span><p>Not linked here = not official.<span>X, Telegram, and Pump.fun links will be posted on this page when they exist. Until then, no account speaks for $BOXCHAIN.</span></p></li>
-            <li><span class="n" aria-hidden="true">4</span><p>Check the receipts, not the promises.<span>Fee claims, buybacks, and locks will carry transaction links in the Box Explorer. No link, no claim.</span></p></li>
-          </ol>
-        </div>
-        <div class="card repo-card reveal">
-          <h3>The source is public</h3>
-          <p>This website’s code and its full edit history live in a public GitHub repository. Anyone can inspect exactly what this page said, and when it changed — including this sentence.</p>
-          <p class="mono">github.com/Eriquw/boxchain-classic</p>
-          <div class="btn-row">
-            <a class="btn btn-gold" href="https://github.com/Eriquw/boxchain-classic" target="_blank" rel="noopener">Inspect the repository</a>
-          </div>
-          <p class="fineprint" style="color:#9fc6ba">If this page ever changes its story, the history shows it.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- UPDATES -->
-  <section id="updates">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="tag gold">Changelog</span>
-        <h2>Updates from the box</h2>
-        <p>What actually happened, dated. New entries land here as the checklist fills up.</p>
-      </div>
-      <div class="timeline">
-        <article class="card t-item reveal">
-          <time datetime="2026-12-21">21 Dec 2026</time>
-          <h3>The cat gets a name</h3>
-          <p>BoxChain Classic and the $BOXCHAIN ticker are chosen. Logo, banner, and both official posters are finalized.</p>
-        </article>
-        <article class="card t-item reveal">
-          <time datetime="2026-12-21">21 Dec 2026</time>
-          <h3>The box goes public</h3>
-          <p>Website and Box Explorer go live on GitHub Pages — before the coin exists, with the anti-copycat rules on the front page.</p>
-        </article>
-        <article class="card t-item reveal">
-          <time datetime="2026-12-21">21 Dec 2026</time>
-          <h3>Numbers, roadmap, and a cleanup</h3>
-          <p>Planned tokenomics and the five-phase roadmap are published. Poster download buttons are removed at the owner’s request — the art stays on the wall.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
+<!-- FAQ -->
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -915,6 +1002,14 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
       </div>
     </div>
   </section>
+
+  <div class="wrap">
+    <nav class="pager" aria-label="Page navigation">
+      <span class="pager-count">Page 6 of 6 &middot; Gallery &amp; FAQ</span>
+      <span class="pager-links"><a class="btn" href="#whitepaper" data-focus-page>&larr; Whitepaper</a><a class="btn btn-gold" href="#home" data-focus-page>Back to Home &rarr;</a></span>
+    </nav>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -934,10 +1029,14 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
   </div>
 </footer>
 
-<div class="mobile-bar" aria-label="Launch status">
-  <div class="st"><b>$BOXCHAIN — not live yet</b>No CA yet · nothing to buy</div>
-  <a href="#whitepaper">Read the whitepaper</a>
-</div>
+<nav class="bottom-nav" aria-label="Pages">
+  <a href="#home" data-page-link="home" aria-current="page"><span class="bn-num">1 / 6</span>Home</a>
+  <a href="#story" data-page-link="story"><span class="bn-num">2 / 6</span>Story</a>
+  <a href="#explorer" data-page-link="explorer"><span class="bn-num">3 / 6</span>Explore</a>
+  <a href="#token" data-page-link="token"><span class="bn-num">4 / 6</span>Token</a>
+  <a href="#whitepaper" data-page-link="whitepaper"><span class="bn-num">5 / 6</span>Paper</a>
+  <a href="#faq" data-page-link="faq"><span class="bn-num">6 / 6</span>FAQ</a>
+</nav>
 
 <script>
 (function(){
@@ -953,11 +1052,82 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
   if(items.length){
     var done=0;items.forEach(function(i){if(i.getAttribute('data-state')==='done')done++;});
     var pct=Math.round(done/items.length*100);
-    var fill=document.getElementById('progress-fill'),bar=document.getElementById('progress-bar'),txt=document.getElementById('progress-text');
-    if(fill)fill.style.width=pct+'%';
-    if(bar)bar.setAttribute('aria-valuenow',pct);
-    if(txt)txt.textContent=done+' of '+items.length+' done · '+pct+'%';
+    document.querySelectorAll('[data-progress-fill]').forEach(function(f){f.style.width=pct+'%';});
+    document.querySelectorAll('[data-progress-bar]').forEach(function(b){b.setAttribute('aria-valuenow',pct);});
+    document.querySelectorAll('[data-progress-text]').forEach(function(t){t.textContent=done+' of '+items.length+' done · '+pct+'%';});
   }
+
+  /* paged navigation: one page at a time, hash-routed */
+  var PAGE_NAMES={home:'Home',story:'Story',explorer:'Explorer',token:'Token',whitepaper:'Whitepaper',faq:'Gallery and FAQ'};
+  var HASH_TO_PAGE={'':'home','#home':'home','#top':'home',
+    '#story':'story','#manifesto':'story','#purr':'story',
+    '#explorer':'explorer','#fees':'explorer','#pledge':'explorer',
+    '#token':'token','#numbers':'token','#roadmap':'token','#checklist':'token',
+    '#whitepaper':'whitepaper','#verify':'whitepaper','#updates':'whitepaper',
+    '#faq':'faq','#gallery':'faq','#safety':'faq'};
+  var PAGE_TOP={'#home':1,'#top':1,'#story':1,'#explorer':1,'#token':1,'#whitepaper':1,'#faq':1,'#gallery':1,'#numbers':1};
+  var announcer=document.getElementById('page-announcer');
+  var pendingFocus=false;
+  function activate(page,targetId,opts){
+    opts=opts||{};
+    document.querySelectorAll('.page').forEach(function(pg){
+      pg.classList.toggle('active',pg.getAttribute('data-page')===page);
+    });
+    document.querySelectorAll('[data-page-link]').forEach(function(a){
+      var on=a.getAttribute('data-page-link')===page;
+      if(a.getAttribute('role')==='tab'){a.setAttribute('aria-selected',on?'true':'false');a.tabIndex=on?0:-1;}
+      else if(on){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    var target=targetId?document.getElementById(targetId):null;
+    if(target){target.scrollIntoView();}
+    else if(!opts.keepScroll){window.scrollTo(0,0);}
+    if(opts.announce&&announcer)announcer.textContent=PAGE_NAMES[page]+' page';
+    if(opts.focus){
+      var panel=document.getElementById('page-'+page);
+      if(panel)panel.focus({preventScroll:true});
+    }
+  }
+  function route(opts){
+    var hash=window.location.hash;
+    var page=HASH_TO_PAGE[hash]||'home';
+    var targetId=null;
+    if(hash&&!PAGE_TOP[hash]&&HASH_TO_PAGE[hash])targetId=hash.slice(1);
+    activate(page,targetId,opts);
+  }
+  window.addEventListener('hashchange',function(){
+    route({announce:true,focus:pendingFocus});
+    pendingFocus=false;
+  });
+  document.querySelectorAll('[data-focus-page]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(a.getAttribute('href')===window.location.hash){route({announce:true,focus:true});}
+      else{pendingFocus=true;}
+    });
+  });
+  document.querySelectorAll('[data-page-link]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(a.getAttribute('href')===window.location.hash)window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+  var tablist=document.querySelector('[role="tablist"]');
+  if(tablist){
+    var tabs=Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    tablist.addEventListener('keydown',function(e){
+      var i=tabs.indexOf(document.activeElement);
+      if(i<0)return;
+      var j=null;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home')j=0;
+      else if(e.key==='End')j=tabs.length-1;
+      if(j===null)return;
+      e.preventDefault();
+      tabs[j].focus();
+      if(tabs[j].getAttribute('href')!==window.location.hash)window.location.hash=tabs[j].getAttribute('href');
+    });
+  }
+  route({keepScroll:false});
   var form=document.getElementById('explorer-search'),q=document.getElementById('explorer-query'),res=document.getElementById('search-result');
   if(form&&q&&res){
     function showResult(){
