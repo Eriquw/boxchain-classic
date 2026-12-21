@@ -77,7 +77,7 @@ h1,h2,h3,.display{font-family:"Bangers",system-ui,sans-serif;font-weight:400;let
 .hero-in{position:relative;display:grid;gap:36px;padding-top:42px;padding-bottom:52px;align-items:center}
 @media(min-width:900px){.hero-in{grid-template-columns:1.08fr .92fr;padding-top:60px;padding-bottom:70px}}
 .hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:20px 0 0}
-.hero h1{font-size:clamp(4.2rem,15vw,8.2rem);line-height:.92;text-shadow:5px 5px 0 #02141a;margin:6px 0 0;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(3.8rem,13.5vw,8.2rem);line-height:.92;text-shadow:5px 5px 0 #02141a;margin:6px 0 0;overflow-wrap:anywhere}
 .hero h1 .dollar{color:var(--gold)}
 .hero .tagline{font-family:"Bangers",sans-serif;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.12;letter-spacing:.03em;margin:16px 0 0;text-shadow:3px 3px 0 #02141a}
 .hero .tagline .gold{color:var(--gold)}
@@ -96,28 +96,30 @@ h1,h2,h3,.display{font-family:"Bangers",system-ui,sans-serif;font-weight:400;let
 .links-panel p{margin:7px 0 0;font-weight:800;color:#e8f4ef}
 .links-panel p span{color:#cfe6df;font-weight:700}
 .link-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.link-chips span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:2px solid rgba(255,246,223,.4);border-radius:999px;padding:6px 12px;color:#e8f4ef}
+.link-chips span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:2px dashed rgba(159,198,186,.55);border-radius:999px;padding:6px 12px;color:#9fc6ba;background:transparent;box-shadow:none;cursor:default}
 .hero-art{position:relative;max-width:460px;margin:0 auto;width:100%}
 .hero-art .poster{border:4px solid #02141a;border-radius:20px;box-shadow:10px 12px 0 rgba(2,20,26,.8);width:100%;height:auto;animation:bob 5.5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-9px)}}
-.hero-art .tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:rgba(255,230,160,.92);color:#5c4300;border:2px solid rgba(92,67,0,.35);font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.16em;padding:5px 18px;border-radius:4px;text-transform:uppercase;z-index:2;white-space:nowrap}
+.hero-art .tape{display:block;width:fit-content;margin:0 auto 12px;transform:rotate(-2deg);background:rgba(255,230,160,.92);color:#5c4300;border:2px solid rgba(92,67,0,.35);font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.16em;padding:5px 18px;border-radius:4px;text-transform:uppercase;z-index:2;white-space:nowrap}
 .hero-art .badge{position:absolute;left:-14px;bottom:-18px;width:118px;height:118px;border-radius:50%;border:4px solid var(--gold);box-shadow:5px 6px 0 rgba(2,20,26,.8);object-fit:cover;transform:rotate(-5deg)}
 @media(max-width:480px){.hero-art .badge{width:92px;height:92px;left:-4px}}
 
 /* marquee */
-.marquee{background:var(--gold);border-bottom:4px solid #02141a;overflow:hidden;padding:9px 0}
-.marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite}
-.marquee span{font-family:"Bangers",sans-serif;font-size:1.25rem;letter-spacing:.08em;color:#3a2400;padding:0 18px;white-space:nowrap}
+.marquee{background:var(--gold);border-bottom:4px solid #02141a;overflow:hidden;padding:10px 0;min-height:46px;display:flex;align-items:center}
+.marquee-track{display:flex;width:max-content;min-width:max-content;animation:scroll 26s linear infinite;will-change:transform}
+.marquee span{flex:0 0 auto;font-family:"Bangers",sans-serif;font-size:1.25rem;line-height:1.15;letter-spacing:.08em;color:#3a2400;padding:0 18px;white-space:nowrap}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding:58px 0 8px;scroll-margin-top:96px}
-.sec-head{margin-bottom:26px}
+section{padding:46px 0 8px;scroll-margin-top:96px}
+.page>section:first-of-type{padding-top:30px}
+.sec-head{margin-bottom:20px}
 .tag{display:inline-block;transform:rotate(-1.5deg);background:var(--orange);color:#fff;border:3px solid var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--shadow);padding:2px 14px;font-family:"Bangers",sans-serif;font-size:1.05rem;letter-spacing:.07em}
 .tag.teal{background:var(--teal-bright);color:#03222b}
 .tag.green{background:var(--green);color:#05300f}
 .tag.gold{background:var(--gold);color:#3a2400}
-.sec-head h2{font-size:clamp(2.1rem,6vw,3.1rem);margin-top:12px}
+.sec-head h2{font-size:clamp(2rem,6vw,3.1rem);margin-top:12px;padding-right:8px;overflow-wrap:break-word}
+#purr .sec-head h2{font-size:clamp(1.85rem,7vw,3.1rem)}
 .sec-head p{color:var(--muted);font-weight:700;max-width:44rem;margin:10px 0 0;font-size:1.05rem}
 .card{background:var(--surface);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:24px}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:14px;border:3px solid #02141a;font-family:"Nunito",sans-serif;font-weight:900;font-size:1rem;text-decoration:none;box-shadow:4px 4px 0 #02141a;cursor:pointer;background:var(--surface);color:var(--ink)}
@@ -136,32 +138,33 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 
 /* story */
 .quote{font-size:1.16rem;font-weight:800;line-height:1.6;max-width:46rem;border-left:6px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 28px}
-.panels{display:grid;gap:18px}
+.panels{display:grid;gap:24px;margin-top:6px}
 @media(min-width:820px){.panels{grid-template-columns:repeat(3,1fr)}}
-.panel{position:relative;padding-top:34px}
-.panel .num{position:absolute;top:-16px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--gold);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);display:flex;align-items:center;justify-content:center;font-family:"Bangers",sans-serif;font-size:1.4rem;color:#3a2400}
-.panel h3{font-size:1.6rem;margin-bottom:8px}
+.panels .panel{position:relative;padding-top:42px}
+.panel .num{position:absolute;top:-18px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--gold);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);display:flex;align-items:center;justify-content:center;font-family:"Bangers",sans-serif;font-size:1.4rem;color:#3a2400}
+.panel h3{font-size:1.6rem;margin:2px 0 8px}
 .panel p{margin:0;color:var(--muted);font-weight:700}
-.banner-img{margin-top:22px;border:4px solid var(--line);border-radius:20px;box-shadow:7px 7px 0 var(--shadow);width:100%;height:auto}
+.banner-img{margin-top:22px;border:4px solid var(--line);border-radius:20px;box-shadow:7px 7px 0 var(--shadow);width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 18%}
 
 /* tokenomics + roadmap */
 .planned{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--teal);color:var(--gold);border:2px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}
-.tok-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.tok-grid{grid-template-columns:repeat(2,1fr)}}
+.tok-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.tok-grid .tok{padding:16px}
 @media(min-width:980px){.tok-grid{grid-template-columns:repeat(3,1fr)}}
 .tok .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.tok .v{font-family:"Bangers",sans-serif;font-size:clamp(1.7rem,4.5vw,2.2rem);letter-spacing:.03em;line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
-.tok p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:.95rem}
-.road{display:grid;gap:16px}
+.tok .v{font-family:"Bangers",sans-serif;font-size:clamp(1.25rem,5vw,2.2rem);letter-spacing:.03em;line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
+.tok p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:.88rem;line-height:1.45}
+.road{display:grid;gap:12px}
+.road .phase{padding:18px 20px}
 .phase{display:grid;gap:8px;position:relative}
 @media(min-width:820px){.phase{grid-template-columns:150px 1fr auto;align-items:center;gap:20px}}
 .phase .ph{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .phase h3{font-size:1.7rem}
 .phase p{margin:3px 0 0;color:var(--muted);font-weight:700}
-.status{justify-self:start;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;box-shadow:3px 3px 0 var(--shadow)}
+.status{justify-self:start;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;box-shadow:none;cursor:default}
 .status.done{background:var(--green);color:#05300f}
 .status.doing{background:var(--gold);color:#3a2400}
-.status.next{background:var(--surface-2);color:var(--ink)}
+.status.next{background:transparent;color:var(--muted);border-style:dashed}
 
 /* proof of purr */
 .purr-grid{display:grid;gap:26px;align-items:start}
@@ -183,23 +186,22 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 .explorer-bar .dots i{width:12px;height:12px;border-radius:50%;border:2px solid #02141a;display:block}
 .explorer-bar .title{font-weight:600;letter-spacing:.08em;color:var(--gold)}
 .explorer-bar .state{margin-left:auto;color:#9fd8c9}
-.explorer-body{padding:22px 20px 26px}
-.search-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.search-row input{flex:1 1 260px;min-height:50px;border-radius:12px;border:2px dashed rgba(255,182,39,.6);background:rgba(255,246,223,.06);color:#e6f4ef;padding:10px 16px;font-family:"IBM Plex Mono",monospace;font-size:.92rem;min-width:0}
+.explorer-body{padding:18px 18px 20px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search-row input{flex:1 1 180px;min-height:50px;border-radius:12px;border:2px dashed rgba(255,182,39,.6);background:rgba(255,246,223,.06);color:#e6f4ef;padding:10px 16px;font-family:"IBM Plex Mono",monospace;font-size:.92rem;min-width:0}
 .search-row input::placeholder{color:#9fc6ba}
 .search-row button{min-height:50px;padding:10px 24px;border-radius:12px;border:3px solid #02141a;background:var(--gold);color:#3a2400;font-weight:900;font-family:"Nunito",sans-serif;font-size:1rem;box-shadow:4px 4px 0 #02141a}
 .search-row button[disabled]{opacity:.65;cursor:not-allowed}
-.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
 @media(min-width:820px){.dash-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.dash-grid{grid-template-columns:1fr}}
-.dash{border:2px dashed rgba(255,246,223,.35);border-radius:16px;padding:18px;background:rgba(255,246,223,.04)}
+.dash{border:2px dashed rgba(255,246,223,.35);border-radius:16px;padding:14px 16px;background:rgba(255,246,223,.04)}
 .dash .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#9fd8c9}
-.dash .v{font-family:"Bangers",sans-serif;font-size:1.7rem;letter-spacing:.04em;color:var(--cream);margin-top:6px;line-height:1.05}
-.dash .s{font-size:.86rem;font-weight:700;color:#c3dcd6;margin-top:4px}
-.receipts{margin-top:22px;border:2px solid rgba(255,246,223,.2);border-radius:16px;overflow:hidden}
+.dash .v{font-family:"Bangers",sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--gold);margin-top:2px;line-height:1}
+.dash .s{font-size:.84rem;font-weight:700;color:#c3dcd6;margin-top:4px;line-height:1.45}
+.receipts{margin-top:16px;border:2px solid rgba(255,246,223,.2);border-radius:16px;overflow:hidden}
 .receipts-head{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:12px 18px;background:rgba(255,246,223,.07);font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#9fd8c9}
 @media(max-width:640px){.receipts-head{display:none}}
-.receipts-empty{padding:34px 22px;text-align:center}
+.receipts-empty{padding:22px 18px;text-align:center}
 .receipts-empty .big{font-family:"Bangers",sans-serif;font-size:1.8rem;letter-spacing:.05em;color:var(--gold)}
 .receipts-empty p{margin:8px auto 0;max-width:30rem;color:#cfe6df;font-weight:700}
 
@@ -207,6 +209,7 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 .policy{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 @media(min-width:820px){.policy{grid-template-columns:1fr 1fr}}
 .policy li{display:flex;gap:14px;align-items:flex-start}
+.policy li.card{padding:18px 20px}
 .policy .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);display:flex;align-items:center;justify-content:center;font-family:"Bangers",sans-serif;font-size:1.2rem;color:#05300f}
 .policy p{margin:4px 0 0;font-weight:800}
 .policy p span{display:block;color:var(--muted);font-weight:700}
@@ -225,12 +228,13 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 .copy-note{font-weight:800;color:var(--muted);font-size:.92rem}
 
 /* gallery */
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
 .g-item{margin:0}
-.g-item img{border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--shadow);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.g-item img{border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--shadow);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
 .g-item.wide{grid-column:span 2}
-.g-item.wide img{aspect-ratio:auto}
+.g-item.wide img{aspect-ratio:16/9;object-position:50% 16%}
+@media(min-width:900px){.g-item.wide{grid-column:span 3}.g-item.wide img{aspect-ratio:21/9}}
 .g-item figcaption{font-weight:900;margin-top:10px;font-size:.98rem}
 .g-item figcaption span{display:block;color:var(--muted);font-weight:700;font-size:.88rem}
 .g-empty{border:3px dashed var(--muted);border-radius:16px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--muted);background:var(--surface-2)}
@@ -247,7 +251,7 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 .rule span{color:var(--muted);font-weight:700;display:block;margin-top:2px}
 
 /* warning */
-.warning{padding:0;overflow:hidden}
+.card.warning{padding:0;overflow:hidden}
 .warning .stripes{height:18px;background:repeating-linear-gradient(45deg,var(--gold) 0 18px,#14262e 18px 36px);border-bottom:3px solid var(--line)}
 .warning-in{padding:26px 24px 28px}
 .warning h2{font-size:clamp(1.9rem,5.5vw,2.7rem);margin-top:12px}
@@ -258,11 +262,11 @@ section{padding:58px 0 8px;scroll-margin-top:96px}
 /* faq */
 .faq{display:grid;gap:14px}
 details{background:var(--surface);border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--shadow);overflow:hidden}
-summary{cursor:pointer;list-style:none;padding:18px 20px;min-height:56px;display:flex;align-items:center;gap:14px;font-weight:900;font-size:1.05rem}
+summary{cursor:pointer;list-style:none;padding:16px 18px;min-height:64px;display:flex;align-items:center;gap:14px;font-weight:900;font-size:1.05rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);border:3px solid var(--line);color:#3a2400;display:flex;align-items:center;justify-content:center;font-family:"Bangers",sans-serif;font-size:1.3rem;line-height:1;transition:transform .2s ease}
+summary::after{content:"+";margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);border:3px solid var(--line);color:#3a2400;display:flex;align-items:center;justify-content:center;font-family:"Bangers",sans-serif;font-size:1.75rem;line-height:1;transition:transform .2s ease}
 details[open] summary::after{transform:rotate(45deg)}
-details .a{padding:0 20px 20px;color:var(--muted);font-weight:700}
+details .a{padding:0 18px 18px;color:var(--muted);font-weight:700}
 details .a p{margin:0 0 8px}
 details .a p:last-child{margin-bottom:0}
 details .a ol{margin:0;padding-left:22px;display:grid;gap:6px}
@@ -285,7 +289,8 @@ details .a ol{margin:0;padding-left:22px;display:grid;gap:6px}
 .progress-label b{color:var(--ink)}
 .progress{height:22px;border:3px solid var(--line);border-radius:999px;background:var(--surface-2);overflow:hidden;box-shadow:4px 4px 0 var(--shadow)}
 .progress-fill{height:100%;width:50%;background:repeating-linear-gradient(45deg,var(--green) 0 16px,#25c24c 16px 32px);border-right:3px solid var(--line);transition:width .8s ease}
-.check-grid{display:grid;gap:18px}
+.check-grid{display:grid;gap:14px;align-items:start}
+.check-grid .check-col{padding:20px}
 @media(min-width:900px){.check-grid{grid-template-columns:repeat(3,1fr)}}
 .check-col h3{font-size:1.5rem;margin-bottom:14px}
 .check-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -341,8 +346,10 @@ details .a ol{margin:0;padding-left:22px;display:grid;gap:6px}
 
 /* footer links */
 .f-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.f-links a,.f-links span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:2px solid rgba(255,246,223,.4);border-radius:999px;padding:8px 14px;color:#e8f4ef;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
-.f-links a:hover{border-color:var(--gold);color:var(--gold)}
+.f-links a,.f-links span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:8px 14px;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
+.f-links a{border:2px solid var(--gold);color:var(--gold);background:rgba(255,182,39,.08)}
+.f-links span{border:2px dashed rgba(159,198,186,.5);color:#9fc6ba;background:transparent;box-shadow:none;cursor:default}
+.f-links a:hover{background:var(--gold);color:#3a2400}
 
 /* footer + mobile bar */
 footer{margin-top:52px;background:var(--teal-deep);color:#cfe6df;border-top:4px solid #02141a;padding:40px 0 46px}
@@ -390,7 +397,14 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
   .pager-links .btn{flex:1;justify-content:center}
 }
 @media(max-width:760px){
-  section{padding:40px 0 4px}
+  section{padding:32px 0 4px}
+  .page>section:first-of-type{padding-top:20px}
+  .explorer-body{padding:16px 14px 18px}
+  .search-row input{font-size:.88rem;padding:10px 12px}
+  .search-row button{padding:10px 18px}
+  .dash-grid{gap:10px}
+  .marquee span{font-size:1.1rem;padding:0 14px}
+  .tok .v{font-size:1.12rem}
   .hero-in{padding-top:28px;padding-bottom:38px;gap:28px}
   .hero-art{max-width:360px}
   .card{padding:20px}
@@ -547,7 +561,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           <p>From one cardboard validator came BoxChain Classic — a meme with a crown, a green button, and receipts for everything.</p>
         </article>
       </div>
-      <img class="banner-img reveal" src="assets/img-ee255b9d.jpg" alt="Close-up of the BoxChain cat sitting in its cardboard box, one paw resting on a glowing green button" width="1500" height="500" loading="lazy" />
+      <img class="banner-img reveal" src="assets/img-e71f9392.jpg" alt="The crowned BoxChain cat sitting in its cardboard box, one paw resting on a glowing green button" width="800" height="800" loading="lazy" />
     </div>
   </section>
 <!-- MANIFESTO -->
@@ -617,17 +631,17 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         </div>
         <div class="explorer-body">
           <form class="search-row" id="explorer-search" aria-label="Box Explorer search">
-            <input type="text" id="explorer-query" placeholder="Search blocks, wallets, receipts…" aria-label="Search the Box Explorer" autocomplete="off" />
+            <input type="text" id="explorer-query" placeholder="Search receipts…" aria-label="Search the Box Explorer" autocomplete="off" />
             <button type="submit">Search</button>
           </form>
           <div class="search-result" id="search-result" role="status" aria-live="polite"></div>
           <div class="dash-grid">
-            <div class="dash"><div class="k">Holders</div><div class="v">Awaiting launch</div><div class="s">Counted from chain data once the token is live.</div></div>
-            <div class="dash"><div class="k">Volume</div><div class="v">Awaiting launch</div><div class="s">Real trades only. No bots, no wash, no theatre.</div></div>
-            <div class="dash"><div class="k">Creator fees collected</div><div class="v">Awaiting launch</div><div class="s">Every claim announced with the amount.</div></div>
-            <div class="dash"><div class="k">Buyback</div><div class="v">Awaiting launch</div><div class="s">If fees fund a buyback, the transaction lands here.</div></div>
-            <div class="dash"><div class="k">Locked</div><div class="v">Awaiting launch</div><div class="s">Lock amount and duration, with proof links.</div></div>
-            <div class="dash"><div class="k">Dev buy</div><div class="v">Awaiting launch</div><div class="s">Announced transparently the moment it happens.</div></div>
+            <div class="dash"><div class="k">Holders</div><div class="v" aria-label="No data yet">—</div><div class="s">Counted from chain data once the token is live.</div></div>
+            <div class="dash"><div class="k">Volume</div><div class="v" aria-label="No data yet">—</div><div class="s">Real trades only. No bots, no wash, no theatre.</div></div>
+            <div class="dash"><div class="k">Creator fees collected</div><div class="v" aria-label="No data yet">—</div><div class="s">Every claim announced with the amount.</div></div>
+            <div class="dash"><div class="k">Buyback</div><div class="v" aria-label="No data yet">—</div><div class="s">If fees fund a buyback, the transaction lands here.</div></div>
+            <div class="dash"><div class="k">Locked</div><div class="v" aria-label="No data yet">—</div><div class="s">Lock amount and duration, with proof links.</div></div>
+            <div class="dash"><div class="k">Dev buy</div><div class="v" aria-label="No data yet">—</div><div class="s">Announced transparently the moment it happens.</div></div>
           </div>
           <div class="receipts">
             <div class="receipts-head" aria-hidden="true"><span>Date</span><span>Type</span><span>Amount</span><span>Transaction</span></div>
@@ -698,12 +712,12 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         <p>Nothing here exists yet. These are the launch settings we’re committing to in advance — so you can check them against reality on day one.</p>
       </div>
       <div class="tok-grid">
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Total supply</div><div class="v">1,000,000,000</div><p>One billion. The Pump.fun standard — no custom mint games.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Presale</div><div class="v">None</div><p>No presale, no private round, no “early access.” Everyone starts at the same line.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Team allocation</div><div class="v">None</div><p>No team bag set aside. If the dev holds any, it was bought in the open like everyone else.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Launch mode</div><div class="v">Standard</div><p>Pump.fun Standard launch, Mayhem OFF. Boring on purpose.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Creator rewards</div><div class="v">100% to creator</div><p>Every claim announced with the amount, then spent in the open — see the fee policy below.</p></div>
-        <div class="card tok reveal"><span class="planned">Planned</span><div class="k">Dev buy</div><div class="v">Small + announced</div><p>A small dev buy at launch, declared publicly — amount and wallet, no surprises.</p></div>
+        <div class="card tok reveal"><div class="k">Total supply</div><div class="v">1,000,000,000</div><p>One billion. The Pump.fun standard — no custom mint games.</p></div>
+        <div class="card tok reveal"><div class="k">Presale</div><div class="v">None</div><p>No presale, no private round, no “early access.” Everyone starts at the same line.</p></div>
+        <div class="card tok reveal"><div class="k">Team allocation</div><div class="v">None</div><p>No team bag set aside. If the dev holds any, it was bought in the open like everyone else.</p></div>
+        <div class="card tok reveal"><div class="k">Launch mode</div><div class="v">Standard</div><p>Pump.fun Standard launch, Mayhem OFF. Boring on purpose.</p></div>
+        <div class="card tok reveal"><div class="k">Creator rewards</div><div class="v">100% to creator</div><p>Every claim announced with the amount, then spent in the open — see the fee policy below.</p></div>
+        <div class="card tok reveal"><div class="k">Dev buy</div><div class="v">Small + announced</div><p>A small dev buy at launch, declared publicly — amount and wallet, no surprises.</p></div>
       </div>
       <p class="fineprint reveal">No price targets. No market-cap promises. Anyone quoting you either is making it up.</p>
     </div>
@@ -900,10 +914,6 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           </div>
           <figcaption>Awaiting community<span>Submissions open with X &amp; Telegram.</span></figcaption>
         </div>
-        <figure class="g-item wide reveal">
-          <img src="assets/img-ee255b9d.jpg" alt="The throne room: close-up of the BoxChain cat in its box, paw on the glowing green button" width="1500" height="500" loading="lazy" />
-          <figcaption>The Throne Room<span>One paw. One button. No further questions.</span></figcaption>
-        </figure>
         <div class="g-item reveal">
           <div class="g-empty">
             <svg width="54" height="48" viewBox="0 0 54 48" aria-hidden="true"><g fill="currentColor"><ellipse cx="27" cy="34" rx="13" ry="10"/><ellipse cx="8" cy="20" rx="6" ry="8" transform="rotate(-18 8 20)"/><ellipse cx="19" cy="12" rx="6" ry="9" transform="rotate(-6 19 12)"/><ellipse cx="34" cy="12" rx="6" ry="9" transform="rotate(6 34 12)"/><ellipse cx="46" cy="20" rx="6" ry="8" transform="rotate(18 46 20)"/></g></svg>
@@ -912,6 +922,10 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
           </div>
           <figcaption>Awaiting community<span>The smaller the box, the bigger the palace.</span></figcaption>
         </div>
+        <figure class="g-item wide reveal">
+          <img src="assets/img-e71f9392.jpg" alt="The throne room: the crowned BoxChain cat in its box, paw on the glowing green button" width="800" height="800" loading="lazy" />
+          <figcaption>The Throne Room<span>One paw. One button. No further questions.</span></figcaption>
+        </figure>
       </div>
 
       <div class="challenge reveal">
@@ -927,7 +941,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         <div class="card rule reveal">Permission to feature it.<span>By submitting, you agree the photo can appear on this wall and official posts.</span></div>
         <div class="card rule reveal">Cat-approved cardboard only.<span>Palaces, forts, single sad boxes — all architecture is welcome.</span></div>
       </div>
-      <p class="fineprint reveal">Submissions open when the official X and Telegram launch — both are still “coming soon” on the Home page. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
+      <p class="fineprint reveal">Submissions open when the official X and Telegram launch. Nothing to send anywhere yet, and anyone asking for your photos or money in DMs right now is not us.</p>
     </div>
   </section>
 <!-- ANTI-COPYCAT -->
@@ -962,7 +976,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
         </details>
         <details class="reveal">
           <summary>Why is there no contract address?</summary>
-          <div class="a"><p>Because the token hasn’t been created. A contract address only exists once the coin launches on Pump.fun. Until then, any address someone shows you is fake — that’s exactly why this page says “not live yet” instead of inventing one.</p></div>
+          <div class="a"><p>Because the token hasn’t been created. A contract address only exists once the coin launches on Pump.fun. Until then, any address someone shows you is fake — that’s exactly why this page doesn’t invent one.</p></div>
         </details>
         <details class="reveal">
           <summary>How do I buy at launch?</summary>
@@ -1081,7 +1095,7 @@ footer .fine{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spaci
     });
     var target=targetId?document.getElementById(targetId):null;
     if(target){target.scrollIntoView();}
-    else if(!opts.keepScroll){window.scrollTo(0,0);}
+    else if(!opts.keepScroll){window.scrollTo({top:0,left:0,behavior:'instant'});}
     if(opts.announce&&announcer)announcer.textContent=PAGE_NAMES[page]+' page';
     if(opts.focus){
       var panel=document.getElementById('page-'+page);
